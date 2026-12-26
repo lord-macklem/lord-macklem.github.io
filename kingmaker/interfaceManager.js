@@ -2,6 +2,7 @@
 const noblesList = document.getElementById("nobles-list");
 const noblesChecklist = document.getElementById("nobles-checklist");
 const nobleSelection = document.getElementById("noble-select");
+const locationSelection = document.getElementById("location-select");
 const cardStacks = document.getElementById("card-stacks");
 
 const totalStrengthDiv = document.getElementById("total-strength");
@@ -9,6 +10,9 @@ const bonusStrengthDiv = document.getElementById("bonus-strength");
 const bonusStrengthWrapperDiv = document.getElementById("bonus-wrapper");
 const lordsDiv = document.getElementById("lords");
 const commonsDiv = document.getElementById("commons");
+
+
+
 
 //Interface Manager
 class InterfaceManager {
@@ -27,23 +31,14 @@ class InterfaceManager {
             this.addNobleDiv(nobles[i]);
             this.addNobleCardStackDiv(nobles[i]);
         }
+        //Location Modifier drop-down
+        this.addLocationSelectOptions();
         //Build hidden crown card selection options
         this.addCrownCardSelectOptions();
         this.showOrHideCrownCardOptions();
     }
 
     //Initialisation Functions
-
-    addNobleSelectOption(noble) {
-        let nobleDiv = document.createElement("option");
-        nobleDiv.id = "nobleoption-"+noble.id;
-        let nobleImg = document.createElement("img");
-        nobleImg.src = noble.imgurl;
-        nobleDiv.appendChild(nobleImg);
-        let nobleName = document.createTextNode(noble.selectionName);
-        nobleDiv.appendChild(nobleName);
-        nobleSelection.appendChild(nobleDiv);
-    }
 
     addNobleDiv(noble) {
         var nobleDiv = document.createElement("div");
@@ -65,6 +60,36 @@ class InterfaceManager {
         nobleBonusList.id = noble.id+"-bonuslist";
         nobleDiv.appendChild(nobleBonusList);
         noblesList.appendChild(nobleDiv);
+
+        nobleDiv.addEventListener("click", () => {
+            toggleNobleSelection(noble);
+        });
+    }
+
+    addLocationSelectOptions() {
+        for (let location of locations) {
+            let locationOption = document.createElement("option");
+            locationOption.innerText = location;
+            locationSelection.appendChild(locationOption);
+        }
+        locationSelection.addEventListener("change", (event) => {
+            let location = locations[event.target.selectedIndex];
+            if (event.target.selectedIndex == 0) {
+                location = null;
+            }
+            changeLocation(location);
+        });
+    }
+
+    addNobleSelectOption(noble) {
+        let nobleDiv = document.createElement("option");
+        nobleDiv.id = "nobleoption-"+noble.id;
+        let nobleImg = document.createElement("img");
+        nobleImg.src = noble.imgurl;
+        nobleDiv.appendChild(nobleImg);
+        let nobleName = document.createTextNode(noble.selectionName);
+        nobleDiv.appendChild(nobleName);
+        nobleSelection.appendChild(nobleDiv);
     }
 
     addNobleCardStackDiv(noble) {
@@ -133,7 +158,7 @@ class InterfaceManager {
                 let cardOption = document.createElement("option");
                 cardOption.id = noble.id+"-cardoption-"+crownCard.index;
                 cardOption.className = crownCard.type+"-card";
-                cardOption.innerText = crownCard.name;
+                cardOption.innerText = crownCard.displayString;
                 crownCardSelector.appendChild(cardOption);
             }
         }
@@ -209,21 +234,32 @@ class InterfaceManager {
         cardElem.remove();
     }
 
+    
+    //Main noble div
     showNobleTotal(noble) {
         const nobleDiv = document.getElementById(noble.id);
         nobleDiv.style.display = "inline-block";
     }
-    showNobleCardStack(noble) {
-        const nobleCardStackDiv = document.getElementById(noble.id+"-cardstack");
-        nobleCardStackDiv.style.display = "inline-block";
-    }
-    showNobleOption(noble) {
-        const nobleOptionDiv = document.getElementById("nobleoption-"+noble.id);
-        nobleOptionDiv.style.display = "block";
-    }
     hideNobleTotal(noble) {
         const nobleDiv = document.getElementById(noble.id);
         nobleDiv.style.display = "none";
+    }
+
+    selectNoble(noble) {
+        const nobleDiv = document.getElementById(noble.id);
+        nobleDiv.style.opacity = 1;
+    }
+    deselectNoble(noble) {
+        const nobleDiv = document.getElementById(noble.id);
+        nobleDiv.style.opacity = 0.3;
+    }
+    
+
+
+    //Card stack wrapper div
+    showNobleCardStack(noble) {
+        const nobleCardStackDiv = document.getElementById(noble.id+"-cardstack");
+        nobleCardStackDiv.style.display = "inline-block";
     }
     hideNobleCardStack(noble) {
         const nobleCardStackDiv = document.getElementById(noble.id+"-cardstack");
@@ -234,10 +270,20 @@ class InterfaceManager {
             nobleCardContainer.lastChild.remove();
         }
     }
-    hideNobleSelectOption(noble) {
+
+
+    //Noble's option in the "add new noble" drop-down box
+    showNobleOption(noble) {
+        const nobleOptionDiv = document.getElementById("nobleoption-"+noble.id);
+        nobleOptionDiv.style.display = "block";
+    }
+    hideNobleOption(noble) {
         const nobleOptionDiv = document.getElementById("nobleoption-"+noble.id);
         nobleOptionDiv.style.display = "none";
     }
+
+
+
     showOrHideCrownCardOptions() {
         for (let noble of nobles) {
             for (let crownCard of crownCards) {
@@ -257,8 +303,12 @@ class InterfaceManager {
         let lords = 0;
         let commons = 0;
         for (let noble of nobles) {
-            if (noble.isOwned) {
-                strength += noble.totalStrength;
+            if (noble.isOwned && noble.isSelected) {
+                if (currentLocation == null) {
+                    strength += noble.totalStrength;
+                } else {
+                    strength += noble.strengthAt(currentLocation);
+                }
                 bonus += noble.totalBonus;
                 lords += noble.lords;
                 for (let crownCard of noble.crownCards) {
@@ -268,7 +318,7 @@ class InterfaceManager {
             }
         }
         totalStrengthDiv.innerText = strength;
-        if (bonus > 0) {
+        if (bonus > 0 && currentLocation == null) {
             bonusStrengthWrapperDiv.style.display = "inline";
         } else {
             bonusStrengthWrapperDiv.style.display = "none";

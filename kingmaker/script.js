@@ -1,12 +1,16 @@
 const interface = new InterfaceManager();
 
+let currentLocation = "None";
+
 function addNoble(noble) {
     noble.add();
+    noble.select();
+    interface.selectNoble(noble);
     interface.updateNoble(noble);
     interface.updateStats();
     interface.showNobleTotal(noble);
     interface.showNobleCardStack(noble);
-    interface.hideNobleSelectOption(noble);
+    interface.hideNobleOption(noble);
 }
 
 function removeNoble(noble) {
@@ -34,6 +38,21 @@ function revokeCrownCard(noble, crownCard) {
     interface.removeCardFromStack(noble, crownCard);
 }
 
+function toggleNobleSelection(noble) {
+    if (noble.isSelected) {
+        noble.deselect();
+        interface.deselectNoble(noble);
+    } else {
+        noble.select();
+        interface.selectNoble(noble);
+    }
+    interface.updateStats();
+}
+
+function changeLocation(location) {
+    currentLocation = location;
+    interface.updateStats();
+}
 
 
 //Make preset elements interactive

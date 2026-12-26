@@ -76,6 +76,7 @@ h2 {
 .stats {
     font-size: 20px;
     font-family: "Arial";
+    padding: 4px 0;
 }
 
 .stat {
@@ -83,6 +84,12 @@ h2 {
 }
 .stat .val {
     font-family: "Arial Black";
+}
+
+.options {
+    font-size: 16px;
+    font-family: "Arial";
+    padding: 4px 0;
 }
 
 .nobles-list {
