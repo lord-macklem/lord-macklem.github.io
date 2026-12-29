@@ -1,6 +1,5 @@
 //Cache DOM
 const noblesList = document.getElementById("nobles-list");
-const noblesChecklist = document.getElementById("nobles-checklist");
 const nobleSelection = document.getElementById("noble-select");
 const locationSelection = document.getElementById("location-select");
 const cardStacks = document.getElementById("card-stacks");
@@ -11,7 +10,8 @@ const bonusStrengthWrapperDiv = document.getElementById("bonus-wrapper");
 const lordsDiv = document.getElementById("lords");
 const commonsDiv = document.getElementById("commons");
 
-
+const battleOddsWinRow = document.getElementById("battle-odds-win");
+const battleOddsLoseRow = document.getElementById("battle-odds-lose");
 
 
 //Interface Manager
@@ -297,41 +297,32 @@ class InterfaceManager {
         }
     }
 
-    updateStats() {
-        let strength = 0;
-        let bonus = 0;
-        let lords = 0;
-        let commons = 0;
-        for (let noble of nobles) {
-            if (noble.isOwned && noble.isSelected) {
-                if (currentLocation == null) {
-                    strength += noble.totalStrength;
-                } else {
-                    strength += noble.strengthAt(currentLocation);
-                }
-                bonus += noble.totalBonus;
-                lords += noble.lords;
-                for (let crownCard of noble.crownCards) {
-                    lords += crownCard.lords;
-                    commons += crownCard.commons;
-                }
-            }
-        }
-        totalStrengthDiv.innerText = strength;
-        if (bonus > 0 && currentLocation == null) {
-            bonusStrengthWrapperDiv.style.display = "inline";
-        } else {
-            bonusStrengthWrapperDiv.style.display = "none";
-        }
-        bonusStrengthDiv.innerText = bonus;
-        lordsDiv.innerText = lords;
-        commonsDiv.innerText = commons;
-    }
-
     updateNoble(noble) {
         const nobleDiv = document.getElementById(noble.id);
         const strengthDiv = nobleDiv.children[2];
         strengthDiv.innerText = noble.totalStrength;
         this.updateNobleBonuses(noble);
     }
+
+    updateStats() {
+        totalStrengthDiv.innerText = totalStrength;
+        if (totalBonus > 0 && currentLocation == null) {
+            bonusStrengthWrapperDiv.style.display = "inline";
+        } else {
+            bonusStrengthWrapperDiv.style.display = "none";
+        }
+        bonusStrengthDiv.innerText = totalBonus;
+        lordsDiv.innerText = totalLords;
+        commonsDiv.innerText = totalCommons;
+    }
+
+    updateBattleOdds() {
+        let winTDs = battleOddsWinRow.children;
+        let loseTDs = battleOddsLoseRow.children;
+        for (let i=0; i<5; i++) {
+            winTDs[i+1].innerText = battleOddsWin[i] + ((battleOddsWin[i] == 0) ? "" : "-");
+            loseTDs[i+1].innerText = battleOddsLose[i] + ((battleOddsLose[i] == 0) ? "" : "+");
+        }
+    }
+
 }

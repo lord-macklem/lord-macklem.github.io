@@ -66,6 +66,7 @@ h2 {
 
 .section {
     /*background-color: #E5BB00;*/
+    font-family: "Arial";
     padding: 10px 20px;
 }
 
@@ -129,18 +130,32 @@ h2 {
     font-family: "Arial Narrow";
 }
 
-.checklist {
-    font-family: "Arial Bold";
-    width: 250px;
-    margin: auto;
-    text-align: center;
+
+
+
+.odds-table {
+    display: inline-table;
 }
-.checklist h1 {
-    text-align: center;
-    margin: 0;
-    margin-bottom: 10px;
-    font-size: 20px;
+.odds-table .heading {
+    min-width: 100px;
 }
+.odds-table .data {
+    min-width: 75px;
+}
+.odds-table .row-heading {
+    text-align: right;
+}
+.odds-table th, .odds-table td {
+    padding: 4px 2px;
+}
+.odds-table th {
+    font-weight: normal;
+}
+.odds-table td {
+    font-family: "Arial Black";
+}
+
+
 
 
 
