@@ -72,16 +72,21 @@ function updateStats() {
     let l = 0;
     let c = 0;
     for (let noble of nobles) {
-        if (noble.isOwned && noble.isSelected) {
-            if (currentLocation == null) {
-                s += noble.totalStrength;
-            } else {
-                s += noble.strengthAt(currentLocation);
+        if (noble.isOwned) {
+            if (noble.isSelected) {
+                if (currentLocation == null) {
+                    s += noble.totalStrength;
+                } else {
+                    s += noble.strengthAt(currentLocation);
+                }
+                b += noble.totalBonus;
+                l += noble.lords;
+                for (let crownCard of noble.crownCards) {
+                    l += crownCard.lords;
+                }
             }
-            b += noble.totalBonus;
-            l += noble.lords;
+            //Nobles get to vote in the commons
             for (let crownCard of noble.crownCards) {
-                l += crownCard.lords;
                 c += crownCard.commons;
             }
         }

@@ -47,7 +47,7 @@ const crownCards = [
     new CrownCard("title", "Duke of Exeter", 20, 0, null, 0, 1),
     new CrownCard("title", "Earl of Salisbury", 30, 0, null, 0, 1),
     //Offices
-    new CrownCard("office", "Chancellor of England", 50, 0, null, 0, 20),
+    new CrownCard("office", "Chancellor of England", 50, 0, null, 0, 0),
     new CrownCard("office", "Marshal of England", 100, 0, null, 0, 0),
     new CrownCard("office", "Treasurer of England", 50, 0, null, 0, 0),
     new CrownCard("office", "Steward of the Royal Household", 50, 0, null, 0, 0),
@@ -71,7 +71,7 @@ const crownCards = [
     new CrownCard("mercenary", "Scots Archers", 20, 0, null, 0, 0),
     new CrownCard("mercenary", "Scots Archers", 20, 0, null, 0, 0),
     new CrownCard("mercenary", "French Foot Soldiers", 100, 0, null, 0, 0),
-    new CrownCard("mercenary", "Scottish Foot Soldiers", 80, 0, null, 0, 0),
+    new CrownCard("mercenary", "Scottish Foot Soldiers", 100, 0, null, 0, 0),
     //Bishops
     new CrownCard("bishop", "Archbishop of Canterbury", 0, 0, null, 7, 0),
     new CrownCard("bishop", "Archbishop of York", 0, 30, "Trent", 5, 0),
@@ -79,18 +79,26 @@ const crownCards = [
     new CrownCard("bishop", "Bishop of Carlisle", 0, 30, "Trent", 3, 0),
     new CrownCard("bishop", "Bishop of Lincoln", 0, 0, null, 2, 0),
     new CrownCard("bishop", "Bishop of Norwich", 0, 0, null, 2, 0),
+    
     //Town Cards
     new CrownCard("town", "Bristol", 0, 0, null, 0, 4),
     new CrownCard("town", "Carisbrooke", 0, 0, null, 0, 0),
-    new CrownCard("town", "Coventry", 0, 0, null, 0, 3),
-    new CrownCard("town", "Ipswich", 0, 0, null, 0, 3),
-    new CrownCard("town", "Lancaster", 0, 0, null, 0, 3),
-    new CrownCard("town", "Leicester", 0, 0, null, 0, 3),
-    new CrownCard("town", "Newcastle", 0, 0, null, 0, 3),
-    new CrownCard("town", "Northampton", 0, 0, null, 0, 3),
-    new CrownCard("town", "Nottingham", 0, 0, null, 0, 3),
-    new CrownCard("town", "Shrewsbury", 0, 0, null, 0, 3),
+    new CrownCard("town", "Coventry", 0, 0, null, 0, 0),
+    new CrownCard("town", "Ipswich", 0, 0, null, 0, 0),
+    new CrownCard("town", "Lancaster", 0, 0, null, 0, 0),
+    new CrownCard("town", "Leicester", 0, 0, null, 0, 0),
+    new CrownCard("town", "Newcastle", 0, 0, null, 0, 0),
+    new CrownCard("town", "Northampton", 0, 0, null, 0, 0),
+    new CrownCard("town", "Nottingham", 0, 0, null, 0, 0),
+    new CrownCard("town", "Shrewsbury", 0, 0, null, 0, 0),
     new CrownCard("town", "Swansea", 0, 0, null, 0, 0),
+    
+    //Ship Cards
+    new CrownCard("ship", "Le Swan", 0, 0, null, 0, 0),
+    new CrownCard("ship", "Le Rose", 0, 0, null, 0, 0),
+    new CrownCard("ship", "Le Michael", 0, 0, null, 0, 0),
+    new CrownCard("ship", "Le Nicholas", 0, 0, null, 0, 0),
+    new CrownCard("ship", "Le Lucas", 0, 0, null, 0, 0),
 ];
 
 for (let i=0; i<crownCards.length; i++) {

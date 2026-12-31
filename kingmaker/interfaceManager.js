@@ -50,6 +50,9 @@ class InterfaceManager {
         nobleDiv.appendChild(nobleImage);
         var nobleName = document.createElement("h1");
         nobleName.innerText = noble.name;
+        if (noble.name.length > 10) {
+            nobleName.className = "thin";
+        }
         nobleDiv.appendChild(nobleName);
         var nobleTotal = document.createElement("p");
         nobleTotal.className = "total"

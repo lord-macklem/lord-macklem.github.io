@@ -82,6 +82,7 @@ h2 {
 
 .stat {
     margin: 0 20px;
+    white-space: nowrap;
 }
 .stat .val {
     font-family: "Arial Black";
@@ -114,6 +115,10 @@ h2 {
     font-variant: small-caps;
     margin: 0;
 }
+.noble h1.thin {
+    font-family: "Arial Narrow";
+    font-weight: bold;
+}
 .noble .total {
     font-family: "Arial Black";
     font-size: 40px;
@@ -131,13 +136,15 @@ h2 {
 }
 
 
-
+.odds-table-section {
+    overflow-x: auto;
+}
 
 .odds-table {
     display: inline-table;
 }
 .odds-table .heading {
-    min-width: 100px;
+    min-width: 110px;
 }
 .odds-table .data {
     min-width: 75px;
@@ -221,6 +228,13 @@ select option {
 }
 .town-card .card-x {
     color: #379642;
+}
+.ship-card {
+    background-color: #7FC9FF;
+    border-color: #5680C8;
+}
+.ship-card .card-x {
+    color: #5680C8;
 }
 .noble-card {
     background-color: #ddd;
