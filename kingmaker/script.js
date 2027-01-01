@@ -86,6 +86,7 @@ function updateStats() {
                 }
             }
             //Nobles get to vote in the commons
+            c += noble.commons;
             for (let crownCard of noble.crownCards) {
                 c += crownCard.commons;
             }
