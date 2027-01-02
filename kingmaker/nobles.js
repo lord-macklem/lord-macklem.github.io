@@ -178,7 +178,7 @@ const nobles = [
     new Noble("FitzAlan", "Earl of Arundel", 30, 2, 1),
     new Noble("Grey", null, 20, 1, 0),
     new Noble("Greystoke", null, 10, 1, 0),
-    new Noble("Hastings", null, 10, 10, 0),
+    new Noble("Hastings", null, 10, 1, 0),
     new Noble("Herbert", null, 10, 1, 0),
     new Noble("Holland", null, 20, 1, 0),
     new Noble("Howard", null, 10, 1, 0),

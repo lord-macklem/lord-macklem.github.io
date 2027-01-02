@@ -14,6 +14,8 @@ class CrownCard {
         this.commons = commons;
         this.allocated = false;
         this.noble = null;
+        this.isChancellor = false;
+        this.isWarden = false;
     }
     get displayString() {
         let string = this.name;
@@ -36,6 +38,11 @@ class CrownCard {
 }
 
 
+const chancellor = new CrownCard("office", "Chancellor of England", 50, 0, null, 0, 0);
+chancellor.isChancellor = true;
+const warden = new CrownCard("office", "Warden of the Cinque Ports", 50, 0, null, 0, 5);
+warden.isWarden = true;
+
 const crownCards = [
     //Titles
     new CrownCard("title", "Earl of Kent", 30, 0, null, 0, 1),
@@ -46,8 +53,9 @@ const crownCards = [
     new CrownCard("title", "Earl of Wiltshire", 30, 0, null, 0, 1),
     new CrownCard("title", "Duke of Exeter", 20, 0, null, 0, 1),
     new CrownCard("title", "Earl of Salisbury", 30, 0, null, 0, 1),
+    
     //Offices
-    new CrownCard("office", "Chancellor of England", 50, 0, null, 0, 0),
+    chancellor,
     new CrownCard("office", "Marshal of England", 100, 0, null, 0, 0),
     new CrownCard("office", "Treasurer of England", 50, 0, null, 0, 0),
     new CrownCard("office", "Steward of the Royal Household", 50, 0, null, 0, 0),
@@ -59,8 +67,9 @@ const crownCards = [
     new CrownCard("office", "Warden of the Marches", 50, 100, "Tees", 0, 2),
     new CrownCard("office", "Lieutenant of Ireland", 50, 200, "Ireland", 0, 0),
     new CrownCard("office", "Captain of Calais", 50, 300, "Calais", 0, 0),
-    new CrownCard("office", "Warden of the Cinque Ports", 50, 0, null, 0, 5),
+    warden,
     new CrownCard("office", "Admiral of England", 50, 0, null, 0, 0),
+
     //Mercenaries
     new CrownCard("mercenary", "Burgundian Crossbowmen", 30, 0, null, 0, 0),
     new CrownCard("mercenary", "Burgundian Crossbowmen", 30, 0, null, 0, 0),
@@ -72,6 +81,7 @@ const crownCards = [
     new CrownCard("mercenary", "Scots Archers", 20, 0, null, 0, 0),
     new CrownCard("mercenary", "French Foot Soldiers", 100, 0, null, 0, 0),
     new CrownCard("mercenary", "Scottish Foot Soldiers", 100, 0, null, 0, 0),
+
     //Bishops
     new CrownCard("bishop", "Archbishop of Canterbury", 0, 0, null, 7, 0),
     new CrownCard("bishop", "Archbishop of York", 0, 30, "Trent", 5, 0),

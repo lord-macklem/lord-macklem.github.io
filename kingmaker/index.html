@@ -19,13 +19,11 @@
         <div class="section">
             <div class="stats">
                 <span class="stat">Total Strength: <span id="total-strength" class="val">0</span><span id="bonus-wrapper" style="display:none"> (+<span id="bonus-strength" class="val">0</span>)</span></span>
-                <span class="stat">Commons: <span id="commons" class="val">0</span></span>
-                <span class="stat">Lords: <span id="lords" class="val">0</span></span>
             </div>
             <div class="options">
-                <span class="option">Location Modifier: </span>
-                <select id="location-select" class="location-selector">
-                </select>
+                <span class="option">Location Modifier: 
+                    <select id="location-select" class="location-selector"></select>
+                </span>
             </div>
         </div>
         <div class="section odds-table-section">
@@ -50,6 +48,65 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+        <div class="section">
+            <div class="stats">
+                <span class="stat">Commons: <span id="commons" class="val">0</span></span>
+                <span class="stat">Lords: <span id="lords" class="val">0</span></span>
+                <span class="stat">Total: <span id="total-votes" class="val">0</span></span>
+                <span class="stat">Town Votes: <span id="town-votes" class="val">0</span></span>
+            </div>
+            <div class="options">
+                <span class="option">Towns: 
+                    <select id="towns-select">
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                        <option>13</option>
+                        <option>14</option>
+                        <option>15</option>
+                        <option>16</option>
+                        <option>17</option>
+                        <option>18</option>
+                        <option>19</option>
+                        <option>20</option>
+                        <option>21</option>
+                    </select>
+                </span>
+                <span class="option">Cities: 
+                    <select id="cities-select">
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </span>
+                <span class="option">Senior Heir: 
+                    <select id="senior-heir-select">
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option selected>Not Controlled</option>
+                    </select>
+                </span>
+                <span class="option">Sole King: 
+                    <select id="sole-king-select">
+                        <option>Controlled</option>
+                        <option selected>Not Controlled</option>
+                        <option>Doesn't Exist</option>
+                    </select>
+                </span>
+            </div>
         </div>
         <div class="section">
             <h2>Cards</h2>

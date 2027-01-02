@@ -1,17 +1,29 @@
 //Cache DOM
+
 const noblesList = document.getElementById("nobles-list");
-const nobleSelection = document.getElementById("noble-select");
-const locationSelection = document.getElementById("location-select");
-const cardStacks = document.getElementById("card-stacks");
 
 const totalStrengthDiv = document.getElementById("total-strength");
 const bonusStrengthDiv = document.getElementById("bonus-strength");
 const bonusStrengthWrapperDiv = document.getElementById("bonus-wrapper");
-const lordsDiv = document.getElementById("lords");
-const commonsDiv = document.getElementById("commons");
+
+const locationSelection = document.getElementById("location-select");
 
 const battleOddsWinRow = document.getElementById("battle-odds-win");
 const battleOddsLoseRow = document.getElementById("battle-odds-lose");
+
+const lordsDiv = document.getElementById("lords");
+const commonsDiv = document.getElementById("commons");
+const totalVotesDiv = document.getElementById("total-votes");
+const townVotesDiv = document.getElementById("town-votes");
+
+const townsSelect = document.getElementById("towns-select");
+const citiesSelect = document.getElementById("cities-select");
+const seniorHeirSelect = document.getElementById("senior-heir-select");
+const soleKingSelect = document.getElementById("sole-king-select");
+
+const nobleSelection = document.getElementById("noble-select");
+const cardStacks = document.getElementById("card-stacks");
+
 
 
 //Interface Manager
@@ -33,57 +45,17 @@ class InterfaceManager {
         }
         //Location Modifier drop-down
         this.addLocationSelectOptions();
+        //Parliament drop-downs
+        this.addParliamentOptions();
         //Build hidden crown card selection options
         this.addCrownCardSelectOptions();
         this.showOrHideCrownCardOptions();
     }
 
     //Initialisation Functions
+    
 
-    addNobleDiv(noble) {
-        var nobleDiv = document.createElement("div");
-        nobleDiv.style.display = "none";
-        nobleDiv.className = "noble";
-        nobleDiv.id = noble.id;
-        var nobleImage = document.createElement("img");
-        nobleImage.src = noble.imgurl;
-        nobleDiv.appendChild(nobleImage);
-        var nobleName = document.createElement("h1");
-        nobleName.innerText = noble.name;
-        if (noble.name.length > 10) {
-            nobleName.className = "thin";
-        }
-        nobleDiv.appendChild(nobleName);
-        var nobleTotal = document.createElement("p");
-        nobleTotal.className = "total"
-        nobleTotal.innerText = "0";
-        nobleDiv.appendChild(nobleTotal);
-        var nobleBonusList = document.createElement("div");
-        nobleBonusList.className = "bonus-list";
-        nobleBonusList.id = noble.id+"-bonuslist";
-        nobleDiv.appendChild(nobleBonusList);
-        noblesList.appendChild(nobleDiv);
-
-        nobleDiv.addEventListener("click", () => {
-            toggleNobleSelection(noble);
-        });
-    }
-
-    addLocationSelectOptions() {
-        for (let location of locations) {
-            let locationOption = document.createElement("option");
-            locationOption.innerText = location;
-            locationSelection.appendChild(locationOption);
-        }
-        locationSelection.addEventListener("change", (event) => {
-            let location = locations[event.target.selectedIndex];
-            if (event.target.selectedIndex == 0) {
-                location = null;
-            }
-            changeLocation(location);
-        });
-    }
-
+    //Option to add noble
     addNobleSelectOption(noble) {
         let nobleDiv = document.createElement("option");
         nobleDiv.id = "nobleoption-"+noble.id;
@@ -93,6 +65,40 @@ class InterfaceManager {
         let nobleName = document.createTextNode(noble.selectionName);
         nobleDiv.appendChild(nobleName);
         nobleSelection.appendChild(nobleDiv);
+    }
+
+    //Noble div (displaying coat of arms, name, strength)
+    addNobleDiv(noble) {
+        var nobleDiv = document.createElement("div");
+        nobleDiv.style.display = "none";
+        nobleDiv.className = "noble";
+        nobleDiv.id = noble.id;
+        //Coat of Arms
+        var nobleImage = document.createElement("img");
+        nobleImage.src = noble.imgurl;
+        nobleDiv.appendChild(nobleImage);
+        //Name
+        var nobleName = document.createElement("h1");
+        nobleName.innerText = noble.name;
+        if (noble.name.length > 10) {
+            nobleName.className = "thin";
+        }
+        nobleDiv.appendChild(nobleName);
+        //Strength Total
+        var nobleTotal = document.createElement("p");
+        nobleTotal.className = "total"
+        nobleTotal.innerText = "0";
+        nobleDiv.appendChild(nobleTotal);
+        //List of Bonus Strengths
+        var nobleBonusList = document.createElement("div");
+        nobleBonusList.className = "bonus-list";
+        nobleBonusList.id = noble.id+"-bonuslist";
+        nobleDiv.appendChild(nobleBonusList);
+
+        noblesList.appendChild(nobleDiv);
+        nobleDiv.addEventListener("click", () => {
+            toggleNobleSelection(noble);
+        });
     }
 
     addNobleCardStackDiv(noble) {
@@ -120,7 +126,7 @@ class InterfaceManager {
         nobleCardDiv.appendChild(nobleCardX);
         nobleCardWrapper.appendChild(nobleCardDiv);
         
-        //Built-in Title Card
+        //Built-in Title Card (if applicable)
         if (noble.title != null) {
             let titleDiv = document.createElement("div");
             titleDiv.className = "card title-card";
@@ -153,6 +159,41 @@ class InterfaceManager {
         cardStacks.appendChild(stackDiv);
     }
 
+    addLocationSelectOptions() {
+        for (let location of locations) {
+            let locationOption = document.createElement("option");
+            locationOption.innerText = location;
+            locationSelection.appendChild(locationOption);
+        }
+        locationSelection.addEventListener("change", (event) => {
+            let location = locations[event.target.selectedIndex];
+            if (event.target.selectedIndex == 0) {
+                location = null;
+            }
+            changeLocation(location);
+        });
+    }
+
+    addParliamentOptions() {
+        //Options already exist, just add event listeners here
+        townsSelect.addEventListener("change", (event) => {
+            let count = event.target.selectedIndex;
+            changeTownCount(count);
+        });
+        citiesSelect.addEventListener("change", (event) => {
+            let count = event.target.selectedIndex;
+            changeCityCount(count);
+        });
+        seniorHeirSelect.addEventListener("change", (event) => {
+            let status = event.target.selectedIndex;
+            changeSeniorHeirStatus(status);
+        });
+        soleKingSelect.addEventListener("change", (event) => {
+            let status = event.target.selectedIndex;
+            changeSoleKingStatus(status);
+        });
+    }
+
     addCrownCardSelectOptions() {
         for (let noble of nobles) {
             const crownCardSelector = document.getElementById(noble.id+"-crowncardselector");
@@ -168,8 +209,13 @@ class InterfaceManager {
     }
 
 
+
+
+
+
     //Other Functions
 
+    //Add a blank bonus troop strength to noble div
     addNobleBonus(noble) {
         let bonusList = document.getElementById(noble.id+"-bonuslist");
         let bonusElem = document.createElement("p");
@@ -183,6 +229,7 @@ class InterfaceManager {
         bonusList.appendChild(bonusElem);
     }
 
+    //Update noble bonus strengths
     updateNobleBonuses(noble) {
         let bonusListElem = document.getElementById(noble.id+"-bonuslist");
         let bonusList = noble.bonusList;
@@ -210,6 +257,7 @@ class InterfaceManager {
         }
     }
 
+    //Add a crown card to a noble's card stack
     addCardToStack(noble, crownCard, index) {
         let cardDiv = document.createElement("div");
         cardDiv.className = "card "+crownCard.type+"-card";
@@ -232,13 +280,14 @@ class InterfaceManager {
         }
     }
 
+    //Remove a crown card from a noble's card stack
     removeCardFromStack(noble, crownCard) {
         let cardElem = document.getElementById(noble.id+"-crowncard-"+crownCard.index);
         cardElem.remove();
     }
 
     
-    //Main noble div
+    //Show or hide a noble's main div (total strength)
     showNobleTotal(noble) {
         const nobleDiv = document.getElementById(noble.id);
         nobleDiv.style.display = "inline-block";
@@ -248,6 +297,8 @@ class InterfaceManager {
         nobleDiv.style.display = "none";
     }
 
+
+    //Select or deselect a noble
     selectNoble(noble) {
         const nobleDiv = document.getElementById(noble.id);
         nobleDiv.style.opacity = 1;
@@ -258,8 +309,7 @@ class InterfaceManager {
     }
     
 
-
-    //Card stack wrapper div
+    //Show or hide a noble's card stack
     showNobleCardStack(noble) {
         const nobleCardStackDiv = document.getElementById(noble.id+"-cardstack");
         nobleCardStackDiv.style.display = "inline-block";
@@ -274,8 +324,7 @@ class InterfaceManager {
         }
     }
 
-
-    //Noble's option in the "add new noble" drop-down box
+    //Show or hide a noble's option in the "add new noble" drop-down box
     showNobleOption(noble) {
         const nobleOptionDiv = document.getElementById("nobleoption-"+noble.id);
         nobleOptionDiv.style.display = "block";
@@ -285,8 +334,7 @@ class InterfaceManager {
         nobleOptionDiv.style.display = "none";
     }
 
-
-
+    //Show or hide crown cards in the "add crown card" drop-down for each noble, according to whether they can be awarded
     showOrHideCrownCardOptions() {
         for (let noble of nobles) {
             for (let crownCard of crownCards) {
@@ -300,6 +348,7 @@ class InterfaceManager {
         }
     }
 
+    //Update a noble's total strength and bonuses
     updateNoble(noble) {
         const nobleDiv = document.getElementById(noble.id);
         const strengthDiv = nobleDiv.children[2];
@@ -307,7 +356,8 @@ class InterfaceManager {
         this.updateNobleBonuses(noble);
     }
 
-    updateStats() {
+    //Update total strength
+    updateTotalStrength() {
         totalStrengthDiv.innerText = totalStrength;
         if (totalBonus > 0 && currentLocation == null) {
             bonusStrengthWrapperDiv.style.display = "inline";
@@ -315,10 +365,9 @@ class InterfaceManager {
             bonusStrengthWrapperDiv.style.display = "none";
         }
         bonusStrengthDiv.innerText = totalBonus;
-        lordsDiv.innerText = totalLords;
-        commonsDiv.innerText = totalCommons;
     }
 
+    //Update battle odds table
     updateBattleOdds() {
         let winTDs = battleOddsWinRow.children;
         let loseTDs = battleOddsLoseRow.children;
@@ -326,6 +375,14 @@ class InterfaceManager {
             winTDs[i+1].innerText = battleOddsWin[i] + ((battleOddsWin[i] == 0) ? "" : "-");
             loseTDs[i+1].innerText = battleOddsLose[i] + ((battleOddsLose[i] == 0) ? "" : "+");
         }
+    }
+
+    //Update Parliament vote stats
+    updateParliamentStats() {
+        lordsDiv.innerText = totalLords;
+        commonsDiv.innerText = totalCommons;
+        totalVotesDiv.innerText = totalVotes;
+        townVotesDiv.innerText = townVotes;
     }
 
 }

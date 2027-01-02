@@ -94,6 +94,13 @@ h2 {
     padding: 4px 0;
 }
 
+.option {
+    margin: 0 10px;
+}
+.option select {
+    min-width: 50px;
+}
+
 .nobles-list {
     list-style-type: none;
     min-height: 170px;
