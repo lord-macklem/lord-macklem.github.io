@@ -96,6 +96,7 @@ h2 {
 
 .option {
     margin: 0 10px;
+    white-space: nowrap;
 }
 .option select {
     min-width: 50px;
